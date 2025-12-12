@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ลืมรหัสผ่าน — Power Gainer</title>
+<style>
+body {
+    font-family: 'Kanit', sans-serif;
+    margin: 0;
+    background-color: #1a1a1a;
+    color: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+/* กล่องฟอร์ม */
+.forgot-box {
+    background-color: #2b0000;
+    padding: 30px 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.7);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    border: 1px solid #770000;
+}
+
+.forgot-box h2 {
+    margin-bottom: 16px;
+    color: #ff4d4d;
+}
+
+.forgot-box p {
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #ccc;
+}
+
+.forgot-box input[type="email"] {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    margin-bottom: 16px;
+    outline: none;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.forgot-box button {
+    width: 100%;
+    padding: 12px;
+    background-color: #cc0000;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 16px;
+}
+
+.forgot-box button:hover {
+    background-color: #ff1a1a;
+}
+
+/* ลิงก์กลับหน้าเข้าสู่ระบบ */
+.forgot-box a {
+    display: block;
+    margin-top: 14px;
+    color: #ff4d4d;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.forgot-box a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .forgot-box {
+        padding: 24px;
+        max-width: 350px;
+    }
+}
+
+@media(max-width:480px){
+    body {
+        align-items: flex-start;
+        padding-top: 60px;
+    }
+    .forgot-box {
+        width: 100%;
+        padding: 20px;
+        border-radius: 10px;
+    }
+    .forgot-box button {
+        font-size: 14px;
+        padding: 10px;
+    }
+    .forgot-box input[type="email"] {
+        font-size: 14px;
+        padding: 10px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="forgot-box">
+    <h2>ลืมรหัสผ่าน</h2>
+    <p>กรอกอีเมลของคุณเพื่อรีเซ็ตรหัสผ่าน</p>
+    <input type="email" id="email" placeholder="อีเมลของคุณ">
+    <button onclick="sendReset()">ส่งลิงก์รีเซ็ต</button>
+    <a href="/index.html/login.html">กลับไปหน้าเข้าสู่ระบบ</a>
+</div>
+
+<script>
+function sendReset() {
+    const email = document.getElementById('email').value.trim();
+    if(email === '') {
+        alert('กรุณากรอกอีเมลของคุณ');
+        return;
+    }
+    // ตัวอย่าง: แสดง alert แทนการส่งอีเมลจริง
+    alert('ลิงก์รีเซ็ตรหัสผ่านถูกส่งไปที่: ' + email);
+}
+</script>
+
+</body>
+</html>

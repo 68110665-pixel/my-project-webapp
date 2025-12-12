@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ยืนยันการสั่งซื้อ</title>
+<link rel="stylesheet" href="/style.css/confirm.css">
+</head>
+<body>
+
+   <!-- หน้ายืนยัน -->
+
+<h1>ยืนยันการสั่งซื้อ</h1>
+
+<div id="cartSummary"></div>
+
+<h2>ข้อมูลที่อยู่</h2>
+<div id="shippingSummary"></div>
+
+<div id="shippingForm" class="form-box" style="display:none;">
+    <h3>กรอกข้อมูลที่อยู่จัดส่ง</h3>
+    <input type="text" id="fullname" placeholder="ชื่อ-นามสกุล">
+    <input type="text" id="phone" placeholder="เบอร์โทรศัพท์">
+    <input type="email" id="email" placeholder="อีเมล">
+    <textarea id="address" placeholder="ที่อยู่" rows="3"></textarea>
+    <button onclick="saveShipping()">บันทึกที่อยู่</button>
+</div>
+
+<a href="/index.html/home.html"> <button id="confirmOrder">ยืนยันคำสั่งซื้อ</button> </a>
+
+<a href="/index.html/home.html"> <div class="back" onclick="history.back()">⬅ กลับหน้าก่อนหน้า</div> </a>
+
+<script src="/script.js/confirm.js"></script>
+</body>
+</html>

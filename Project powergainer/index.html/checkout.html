@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - Power Gainer</title>
+<link rel="stylesheet" href="/style.css/checkout.css">
+</head>
+
+<body>
+
+<div class="box">
+  <h2>สรุปยอดชำระเงิน</h2>
+
+  <!-- รายการสินค้า -->
+  <div id="checkoutItems"></div>
+
+  <!-- ราคารวม -->
+  <div class="total">ยอดรวม: <span id="checkoutTotal">0</span> บาท</div>
+
+  <!-- ปุ่มจ่ายตัง-->
+  <button class="btn-pay" onclick="payNow()">ยืนยันการชำระเงิน</button>
+
+  <!-- ปุ่มย้อนกลับ -->
+  <a href="/index.html/home.html"> <div class="back" onclick="history.back()">⬅ กลับหน้าสินค้า</div> </a>
+</div>
+
+
+<script src="/script.js/checkout.js"></script>
+</body>
+</html>

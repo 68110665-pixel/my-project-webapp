@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Power Gainer</title>
+  <link rel="stylesheet" href="/style.css/home.css">
+</head>
+
+<body>
+
+  <div class="topbar">
+    <div>จัดส่ง 24 ชม. | สินค้าของแท้ 100%</div>
+    <div><a href="/index.html/login.html">เข้าสู่ระบบ</a><a href="/index.html/register.html">สมัครสมาชิก</a></div>
+  </div>
+
+  <header>
+    <div class="logo">Power Gainer</div>
+    <div class="search">
+      <input id="searchInput" placeholder="ค้นหา...">
+      <button onclick="doSearch()">ค้นหา</button>
+    </div>
+    <div>
+      <a href="/index.html/checkout.html"> <span class="btn" onclick="openCart()">ตะกร้า (<span
+            id="cartCount">0</span>)</span> </a>
+    </div>
+  </header>
+
+  <div class="categories">
+    <div class="cat" onclick="filterProducts('all')">ทั้งหมด</div>
+    <div class="cat" onclick="filterProducts('whey')">Whey</div>
+    <div class="cat" onclick="filterProducts('zinc')">Zinc</div>
+    <div class="cat" onclick="filterProducts('bcaa')">Bcaa</div>
+    <div class="cat" onclick="filterProducts('vitamin')">Multivitamin</div>
+    <div class="cat" onclick="filterProducts('fish oil')">Fish oil</div>
+    <div class="cat" onclick="filterProducts('creatine')">Creatine</div>
+  </div>
+
+  <div class="hero" id="hero">
+    <img src="image_slide/baukaw.jpg" class="active">
+    <img src="image_slide/ทุเรียน.jpg">
+    <img src="image_slide/เบียร์.jpg">
+    <img src="image_slide/โปร999.jpg">
+    <div class="promo-badge">โปรแรงวันนี้ — ส่งฟรีเมื่อสั่ง 2 ชิ้นขึ้นไป</div>
+  </div>
+
+  <div class="container">
+    <div>
+      <h3>สินค้าขายดี</h3>
+      <div class="products" id="productGrid"></div>
+    </div>
+    <aside class="sidebar">
+      <h3>ตะกร้าสินค้า</h3>
+      <ul class="cart-list" id="cartList"></ul>
+      <div>ยอดรวม: <span id="cartTotal">฿0</span></div>
+    </aside>
+  </div>
+
+  <footer>Power Gainer © 2025</footer>
+
+  <div class="modal" id="productModal">
+    <div class="panel">
+      <img id="modalImg">
+      <div class="info">
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <div>ราคา: <span id="modalPrice"></span></div>
+        <div>คงเหลือ: <span id="modalStock"></span></div>
+        <div style="margin-top:6px">
+          <button class="add" onclick="modalAddToCart()">เพิ่มลงตะกร้า</button>
+          <button class="detail" onclick="closeModal()">ปิด</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- เรียกใช้งานไฟล์ JS แยก -->
+  <script src="/script.js/home.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,465 @@
+ body {
+     font-family: 'Kanit', sans-serif;
+     margin: 0;
+     background-color: #1a1a1a;
+     color: #f5f5f5;
+ }
+
+ /* Topbar */
+ .topbar {
+     background-color: #8b0000;
+     color: #fff;
+     padding: 6px 12px;
+     display: flex;
+     justify-content: space-between;
+     font-size: 14px;
+     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+ }
+
+ .topbar a {
+     color: #fff;
+     text-decoration: none;
+     margin-left: 12px;
+ }
+
+ /* Header */
+ header {
+     background-color: #b30000;
+     color: #fff;
+     padding: 20px;
+     display: flex;
+     gap: 16px;
+     align-items: center;
+     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+ }
+
+ .logo {
+     font-weight: bold;
+     font-size: 24px;
+ }
+
+ .search {
+     flex: 1;
+     display: flex;
+ }
+
+ .search input {
+     flex: 1;
+     padding: 10px;
+     border-radius: 8px 0 0 8px;
+     border: none;
+     outline: none;
+     background: #fff;
+ }
+
+ .search button {
+     padding: 10px 16px;
+     border: none;
+     background-color: #660000;
+     color: #fff;
+     border-radius: 0 8px 8px 0;
+     cursor: pointer;
+ }
+
+ .search button:hover {
+     background-color: #860101;
+ }
+
+ .btn {
+     padding: 10px 14px;
+     background-color: #660000;
+     color: #fff;
+     border-radius: 8px;
+     cursor: pointer;
+     transition: 0.2s;
+ }
+
+ .btn:hover {
+     background-color: #910000;
+ }
+
+ /* Categories */
+ .categories {
+     display: flex;
+     gap: 10px;
+     padding: 12px;
+     overflow-x: auto;
+     background-color: #111;
+ }
+
+ .cat {
+     background-color: #550000;
+     padding: 8px 14px;
+     border-radius: 50px;
+     cursor: pointer;
+     white-space: nowrap;
+     border: 1px solid #770000;
+     transition: 0.2s;
+     color: #fff;
+ }
+
+ .cat:hover {
+     background-color: #990000;
+ }
+
+ /* Hero slide */
+ .hero {
+     max-width: 1200px;
+     height: 300px;
+     margin: 10px auto;
+     position: relative;
+     overflow: hidden;
+     border-radius: 12px;
+     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+ }
+
+ .hero img {
+     width: 100%;
+     height: 100%;
+     display: none;
+     object-fit: cover;
+ }
+
+ .hero img.active {
+     display: block;
+ }
+
+ .promo-badge {
+     position: absolute;
+     top: 10px;
+     left: 10px;
+     background-color: rgba(139, 0, 0, 0.9);
+     color: white;
+     padding: 6px 12px;
+     border-radius: 6px;
+     font-weight: bold;
+     backdrop-filter: blur(3px);
+ }
+
+ /* Container */
+ .container {
+     max-width: 1200px;
+     margin: 10px auto;
+     display: grid;
+     grid-template-columns: 1fr 300px;
+     gap: 14px;
+ }
+
+ /* Product */
+ .products {
+     display: grid;
+     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+     gap: 14px;
+ }
+
+ .card {
+     background-color: #2b2b2b;
+     border-radius: 12px;
+     overflow: hidden;
+     border: 1px solid #550000;
+     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+     transition: 0.2s;
+ }
+
+ .card:hover {
+     transform: scale(1.03);
+     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+ }
+
+ .card img {
+     width: 100%;
+     height: 160px;
+     object-fit: cover;
+ }
+
+ .card .body {
+     padding: 10px;
+ }
+
+ .price {
+     color: #ff4d4d;
+     font-weight: bold;
+ }
+
+ .stock {
+     font-size: 12px;
+     color: #bbb;
+ }
+
+ .actions button {
+     padding: 8px;
+     margin-top: 6px;
+     width: 48%;
+     border: none;
+     cursor: pointer;
+     border-radius: 6px;
+ }
+
+ .add {
+     background-color: #cc0000;
+     color: #fff;
+ }
+
+ .add:hover {
+     background-color: #ff1a1a;
+ }
+
+ .detail {
+     background-color: #444;
+     color: #fff;
+ }
+
+ .detail:hover {
+     background-color: #666;
+ }
+
+ /* Sidebar — ตะกร้าสินค้า แดงเข้ม มินิมอล */
+ .sidebar {
+     background: linear-gradient(180deg, #2a0000, #3b0000);
+     padding: 16px;
+     border-radius: 14px;
+     border: 1px solid #770000;
+     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+     color: #f5f5f5;
+     position: sticky;
+     top: 10px;
+ }
+
+ /* ชื่อหัวข้อ */
+ .sidebar h3 {
+     text-align: center;
+     padding-bottom: 8px;
+     border-bottom: 1px solid #660000;
+     margin-bottom: 12px;
+ }
+
+ /* รายการในตะกร้า */
+ .cart-list {
+     list-style: none;
+     padding: 0;
+     margin: 0;
+     max-height: 300px;
+     overflow-y: auto;
+ }
+
+ /* สินค้าแต่ละชิ้น */
+ .cart-list li {
+     background: rgba(255, 255, 255, 0.06);
+     padding: 10px;
+     margin-bottom: 10px;
+     border-radius: 10px;
+     border: 1px solid #550000;
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+ }
+
+ /* ชื่อสินค้า */
+ .cart-list li span {
+     font-size: 14px;
+ }
+
+ /* ปุ่มลบ */
+ .cart-list li button {
+     padding: 4px 8px;
+     border: none;
+     border-radius: 8px;
+     background: #b30000;
+     color: #fff;
+     cursor: pointer;
+     transition: 0.2s;
+ }
+
+ .cart-list li button:hover {
+     background: #ff1a1a;
+     transform: scale(1.05);
+ }
+
+ /* ยอดรวม */
+ #cartTotal {
+     font-size: 18px;
+     font-weight: bold;
+     color: #ff4d4d;
+ }
+
+ footer {
+     background-color: #660000;
+     color: #fff;
+     padding: 16px;
+     text-align: center;
+     margin-top: 20px;
+ }
+
+ /* ========== RESPONSIVE ========== */
+
+ /* มือถือ (จอเล็กกว่า 768px) */
+ @media (max-width: 768px) {
+
+     /* โครงสร้างหลัก */
+     .container {
+         grid-template-columns: 1fr;
+         padding: 0 12px;
+     }
+
+     /* Sidebar ตะกร้า ย้ายไปอยู่ด้านล่าง */
+     .sidebar {
+         position: relative;
+         top: 0;
+         margin-top: 16px;
+     }
+
+     /* Header จัดวางใหม่ให้เป็นแนวตั้ง */
+     header {
+         flex-direction: column;
+         text-align: center;
+     }
+
+     .search {
+         width: 100%;
+         margin: 10px 0;
+     }
+
+     header .btn {
+         margin-top: 8px;
+     }
+
+     /* Categories เป็นแถวเดียว เลื่อนซ้าย-ขวา */
+     .categories {
+         flex-wrap: nowrap;
+         overflow-x: auto;
+         white-space: nowrap;
+     }
+
+     /* รูป Hero */
+     .hero {
+         height: 180px;
+     }
+
+     /* สินค้า: ลดขนาดให้เหมาะกับมือถือ */
+     .products {
+         grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+     }
+
+     .card img {
+         height: 130px;
+     }
+
+     /* Modal เต็มจอ */
+     .modal .panel {
+         width: 92%;
+         flex-direction: column;
+     }
+ }
+
+
+ /* มือถือจอเล็กมาก (ต่ำกว่า 480px) */
+ @media (max-width: 480px) {
+
+     .card img {
+         height: 120px;
+     }
+
+     .hero {
+         height: 150px;
+     }
+
+     .products {
+         grid-template-columns: 1fr 1fr;
+     }
+
+     .logo {
+         font-size: 20px;
+     }
+
+     .btn {
+         padding: 8px 10px;
+         font-size: 14px;
+     }
+
+ }
+
+ /* ========== PRODUCT MODAL (รายละเอียดสินค้า) ========== */
+ .modal {
+     position: fixed;
+     inset: 0;
+     background: rgba(0, 0, 0, 0.6);
+     display: none;
+     justify-content: center;
+     align-items: center;
+     z-index: 999;
+ }
+
+ .modal.open {
+     display: flex;
+ }
+
+ .modal .panel {
+     background: #2b2b2b;
+     color: #fff;
+     width: 480px;
+     display: flex;
+     gap: 16px;
+     padding: 16px;
+     border-radius: 12px;
+     border: 1px solid #770000;
+     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+ }
+
+ .modal img {
+     width: 45%;
+     border-radius: 10px;
+     object-fit: cover;
+ }
+
+ .modal .info {
+     flex: 1;
+ }
+
+ .modal .info h3 {
+     margin: 0 0 6px;
+ }
+
+ .modal .info p {
+     color: #ccc;
+     font-size: 14px;
+     margin-bottom: 8px;
+ }
+
+ .modal button {
+     padding: 8px 10px;
+     border-radius: 8px;
+     border: none;
+     cursor: pointer;
+     width: 48%;
+ }
+
+ .modal .add {
+     background: #cc0000;
+     color: white;
+ }
+
+ .modal .add:hover {
+     background: #ff1a1a;
+ }
+
+ .modal .detail {
+     background: #444;
+     color: #fff;
+ }
+
+ .modal .detail:hover {
+     background: #666;
+ }
+
+ /* Responsive modal */
+ @media(max-width: 480px) {
+     .modal .panel {
+         flex-direction: column;
+         width: 90%;
+     }
+
+     .modal img {
+         width: 100%;
+         height: 200px;
+     }
+ }

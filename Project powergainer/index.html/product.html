@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Quantity</title>
+<style>
+    body {
+        font-family: 'Kanit', sans-serif;
+        background: #1a1a1a;
+        color: #fff;
+        padding: 20px;
+    }
+    .quantity-container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+    .quantity-container button {
+        padding: 5px 10px;
+        font-size: 16px;
+        cursor: pointer;
+        border: none;
+        border-radius: 6px;
+        background-color: #cc0000;
+        color: white;
+        transition: 0.2s;
+    }
+    .quantity-container button:hover:not(:disabled) {
+        background-color: #ff1a1a;
+    }
+    .quantity-container input {
+        width: 60px;
+        text-align: center;
+        font-size: 16px;
+        border-radius: 6px;
+        border: 1px solid #550000;
+        background-color: #2b2b2b;
+        color: #fff;
+    }
+    button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+    #cartStatus {
+        margin-top: 20px;
+        font-size: 18px;
+    }
+</style>
+</head>
+<body>
+
+<h2>ปรับจำนวนสินค้าในตะกร้า</h2>
+
+<div class="quantity-container">
+    <button id="decreaseBtn">-</button>
+    <input type="number" id="quantityInput" value="1" min="0">
+    <button id="increaseBtn">+</button>
+</div>
+
+<div id="cartStatus"></div>
+
+<script>
+// โหลดตะกร้า
+let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+
+// สมมติใช้สินค้าแรกในตะกร้าเป็นตัวอย่าง
+let productIndex = 0; // ถ้ามีหลายสินค้า สามารถทำ loop แยกได้
+
+const decreaseBtn = document.getElementById('decreaseBtn');
+const increaseBtn = document.getElementById('increaseBtn');
+const quantityInput = document.getElementById('quantityInput');
+const cartStatus = document.getElementById('cartStatus');
+
+// อัปเดตสถานะปุ่มและจำนวน
+function updateUI() {
+    if(cart.length === 0){
+        decreaseBtn.disabled = true;
+        increaseBtn.disabled = true;
+        quantityInput.disabled = true;
+        cartStatus.innerText = "ตะกร้าว่าง";
+        quantityInput.value = 0;
+    } else {
+        decreaseBtn.disabled = false;
+        increaseBtn.disabled = false;
+        quantityInput.disabled = false;
+        // แสดงจำนวนปัจจุบันของสินค้า
+        const qty = cart[productIndex].qty || 1;
+        quantityInput.value = qty;
+        cartStatus.innerText = `สินค้า: ${cart[productIndex].title} | จำนวน: ${qty}`;
+    }
+}
+
+// ลดจำนวน
+decreaseBtn.addEventListener('click', () => {
+    if(cart.length === 0) return;
+    let qty = parseInt(quantityInput.value);
+    if(qty > 0){
+        qty -= 1;
+        quantityInput.value = qty;
+        cart[productIndex].qty = qty;
+        localStorage.setItem('cart', JSON.stringify(cart));
+        updateUI();
+    }
+});
+
+// เพิ่มจำนวน
+increaseBtn.addEventListener('click', () => {
+    if(cart.length === 0) return;
+    let qty = parseInt(quantityInput.value);
+    qty += 1;
+    quantityInput.value = qty;
+    cart[productIndex].qty = qty;
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateUI();
+});
+
+// ตรวจสอบ input ให้ไม่เป็นลบ
+quantityInput.addEventListener('change', () => {
+    if(cart.length === 0) return;
+    let qty = parseInt(quantityInput.value);
+    if(isNaN(qty) || qty < 0) qty = 0;
+    quantityInput.value = qty;
+    cart[productIndex].qty = qty;
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateUI();
+});
+
+// เรียกตอนโหลดหน้า
+updateUI();
+</script>
+
+</body>
+</html>
